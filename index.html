@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>LactiControl</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- LOGIN -->
+
+    <div class="login-container" id="loginContainer">
+
+        <div class="login-box">
+
+            <h1>🐄 LactiControl</h1>
+
+            <p>Gestión Ganadera Inteligente</p>
+
+            <input type="text"
+                id="usuario"
+                placeholder="Usuario">
+
+            <input type="password"
+                id="password"
+                placeholder="Contraseña">
+
+            <button onclick="iniciarSesion()">
+                Ingresar
+            </button>
+
+           
+        </div>
+
+    </div>
+
+    <!-- APP -->
+
+    <div class="app" id="app">
+
+        <header>
+
+            <h1>🐄 LactiControl Pro</h1>
+
+            <div class="estado">
+                🟢 Modo Offline Activo
+            </div>
+
+        </header>
+
+        <div class="contenedor">
+
+            <!-- BITÁCORA -->
+
+            <div class="card">
+
+                <h2>📘 Bitácora</h2>
+
+                <input type="date"
+                    id="fechaBitacora">
+
+                <textarea id="textoBitacora"
+                    placeholder="Escribe novedades de la finca..."></textarea>
+
+                <button onclick="guardarBitacora()">
+                    Guardar Registro
+                </button>
+
+                <div id="listaBitacora"></div>
+
+            </div>
+
+            <!-- RECORDATORIOS -->
+
+            <div class="card">
+
+                <h2>🔔 Recordatorios</h2>
+
+                <input type="text"
+                    id="textoRecordatorio"
+                    placeholder="Ej: Comprar concentrado">
+
+                <input type="date"
+                    id="fechaRecordatorio">
+
+                <button onclick="guardarRecordatorio()">
+                    Agregar Recordatorio
+                </button>
+
+                <div id="listaRecordatorios"></div>
+
+            </div>
+
+            <!-- PRODUCCIÓN -->
+
+            <div class="card">
+
+                <h2>🥛 Producción de Leche</h2>
+
+                <input type="text"
+                    id="diaProduccion"
+                    placeholder="Día">
+
+                <input type="number"
+                    id="litrosProduccion"
+                    placeholder="Litros">
+
+                <button onclick="guardarProduccion()">
+                    Guardar Producción
+                </button>
+
+                <canvas id="grafico"></canvas>
+
+                <div id="analisis"></div>
+
+            </div>
+
+            <!-- PERFIL VACAS -->
+
+            <div class="card">
+
+                <h2>🐄 Perfil de Vacas</h2>
+
+                <input type="text"
+                    id="nombreVaca"
+                    placeholder="Nombre de la vaca">
+
+                <input type="number"
+                    id="produccionVaca"
+                    placeholder="Producción en litros">
+
+                <select id="estadoVaca">
+
+                    <option>🟢 Saludable</option>
+
+                    <option>🟡 En observación</option>
+
+                    <option>🔴 Enferma</option>
+
+                </select>
+
+                <button onclick="guardarVaca()">
+                    Guardar Perfil
+                </button>
+
+                <div id="listaVacas"></div>
+
+            </div>
+
+            <!-- CALENDARIO -->
+
+            <div class="card">
+
+                <h2>📅 Calendario Ganadero</h2>
+
+                <input type="text"
+                    id="eventoCalendario"
+                    placeholder="Evento">
+
+                <input type="date"
+                    id="fechaCalendario">
+
+                <button onclick="guardarEvento()">
+                    Agregar Evento
+                </button>
+
+                <div id="listaCalendario"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
